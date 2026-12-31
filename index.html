@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>計算ヒーロー04</title>
-  <meta property="og:title" content="計算ヒーロー04">
-    <meta property="og:description" content="【１年算数たし算】繰り上がりのあるたし算の練習アプリです。">
-    <meta property="og:type" content="website">
+  <title>計算ヒーロー - くりあがりのあるたしざん</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E%3Ccircle cx='30' cy='35' r='28' fill='%2322c55e' opacity='0.18'/%3E%3Cpath d='M 18 28 L 6 58 L 22 52 L 30 58 L 38 52 L 54 58 L 42 28 Z' fill='%2322c55e'/%3E%3Crect x='20' y='26' width='20' height='24' rx='4' fill='%234ade80' stroke='%2315803d' stroke-width='2'/%3E%3Cpath d='M 30 30 L 32 34 L 36 34 L 33 37 L 34 41 L 30 38 L 26 41 L 27 37 L 24 34 L 28 34 Z' fill='%23facc15'/%3E%3Crect x='19' y='44' width='22' height='4' rx='1' fill='%23facc15' stroke='%231e293b' stroke-width='0.8'/%3E%3Cpath d='M 18 28 L 10 40 L 14 42 L 20 32 Z' fill='%234ade80' stroke='%2315803d' stroke-width='1.5'/%3E%3Cpath d='M 42 28 L 50 40 L 46 42 L 40 32 Z' fill='%234ade80' stroke='%2315803d' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='18' r='11' fill='%2322c55e'/%3E%3Cpath d='M 22 17 Q 30 11 38 17 Q 30 23 22 17 Z' fill='%23ffffff' stroke='%231e293b' stroke-width='1.5'/%3E%3Ccircle cx='26' cy='17' r='1.5' fill='%230284c7'/%3E%3Ccircle cx='34' cy='17' r='1.5' fill='%230284c7'/%3E%3Cpath d='M 30 7 L 30 2 M 30 7 L 26 4 M 30 7 L 34 4' stroke='%23facc15' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -253,13 +251,17 @@
         </div>
 
         <!-- スタートボタン -->
-        <div class="mb-2 z-10 w-full max-w-xs flex gap-2">
-          <button onclick="startGameFromTitle()" class="flex-1 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3.5 px-4 rounded-3xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka tracking-wider border-2 border-white">
-            <i class="fa-solid fa-play text-xl animate-pulse"></i>
+        <div class="mb-2 z-10 w-full max-w-lg flex gap-2">
+          <button onclick="startGameFromTitle()" class="flex-1 min-w-0 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-sm sm:text-xl py-2.5 sm:py-3.5 px-2 sm:px-4 rounded-3xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka tracking-wider border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-play text-sm sm:text-lg animate-pulse"></i>
             <span>スタート</span>
           </button>
-          <button onclick="openZukanModal()" class="bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3.5 px-4 rounded-3xl shadow-[0_3px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka tracking-wider border-2 border-white whitespace-nowrap">
-            <i class="fa-solid fa-book-open text-xl"></i>
+          <button onclick="openLoadModal()" class="flex-1 min-w-0 bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-sm sm:text-xl py-2.5 sm:py-3.5 px-2 sm:px-4 rounded-3xl shadow-[0_5px_0_#065f46] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka tracking-wider border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-key text-sm sm:text-lg"></i>
+            <span>つづきから</span>
+          </button>
+          <button onclick="openZukanModal()" class="flex-1 min-w-0 bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 text-white font-black text-sm sm:text-xl py-2.5 sm:py-3.5 px-2 sm:px-4 rounded-3xl shadow-[0_5px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka tracking-wider border-2 border-white whitespace-nowrap">
+            <i class="fa-solid fa-book-open text-sm sm:text-lg"></i>
             <span>ずかん</span>
           </button>
         </div>
@@ -296,9 +298,14 @@
             </div>
           </div>
           <!-- ステージ上部「ずかん」ボタン -->
-          <button onclick="openZukanModal()" class="bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 text-white font-black text-xs sm:text-sm py-1.5 px-3 rounded-xl shadow-[0_3px_0_#1e40af] active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1 border border-white font-fredoka">
+          <button onclick="openZukanModal()" class="bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 text-white font-black text-xs sm:text-sm py-1.5 px-3 rounded-xl shadow-[0_3px_0_#1e40af] active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1 border border-white font-fredoka whitespace-nowrap flex-shrink-0">
             <i class="fa-solid fa-book-open"></i>
             <span>ずかん</span>
+          </button>
+          <!-- ステータスバー右端「セーブ」ボタン -->
+          <button onclick="openSaveModal()" class="bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-xs sm:text-sm py-1.5 px-3 rounded-xl shadow-[0_3px_0_#065f46] active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1 border border-white font-fredoka whitespace-nowrap flex-shrink-0">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>セーブ</span>
           </button>
         </div>
       </div>
@@ -386,7 +393,7 @@
 
       <!-- 下部解説バー ＆ ヒーロードック -->
       <div class="relative w-full z-10">
-        <div id="hero-dock" class="absolute -top-12 left-1 flex items-end gap-1.5 overflow-x-auto max-w-[80%] z-20 pointer-events-auto pb-0.5">
+        <div id="hero-dock" class="absolute bottom-full mb-1 left-1 flex flex-wrap gap-1 max-w-[85%] z-20 pointer-events-auto overflow-visible items-end">
           <!-- 獲得したヒーロー表示 -->
         </div>
 
@@ -561,11 +568,181 @@
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- 【モーダル 4】あいことばセーブ表示モーダル -->
+  <!-- ========================================== -->
+  <div id="save-modal" class="fixed inset-0 bg-pink-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50 p-3">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-4">
+      <div class="w-full flex justify-between items-center">
+        <h2 class="text-lg sm:text-xl font-black text-emerald-700 flex items-center gap-2 font-fredoka">
+          <i class="fa-solid fa-floppy-disk text-emerald-500"></i>
+          <span>きみの あいことば</span>
+        </h2>
+        <button onclick="closeSaveModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold w-8 h-8 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="w-full bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-center">
+        <p class="text-xs font-bold text-emerald-700 mb-2">つぎに あそぶとき、この7けたの すうじを いれてね！</p>
+        <div id="save-code-display" class="text-4xl sm:text-5xl font-black tracking-[0.2em] text-emerald-900 font-fredoka select-all">0000000</div>
+      </div>
+      <div id="save-copy-msg" class="text-xs font-bold text-emerald-600 h-4"></div>
+      <div class="w-full flex gap-2">
+        <button onclick="copySaveCode()" class="flex-1 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black py-2.5 px-4 rounded-2xl shadow-[0_4px_0_#065f46] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka">
+          <i class="fa-solid fa-copy"></i>
+          <span>コピーする</span>
+        </button>
+        <button onclick="closeSaveModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-black py-2.5 px-5 rounded-2xl transition-all font-fredoka">
+          とじる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 【モーダル 5】あいことばロード（テンキー入力） -->
+  <!-- ========================================== -->
+  <div id="load-modal" class="fixed inset-0 bg-pink-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50 p-3">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-3">
+      <div class="w-full flex justify-between items-center">
+        <h2 class="text-base sm:text-lg font-black text-emerald-700 flex items-center gap-2 font-fredoka">
+          <i class="fa-solid fa-key text-emerald-500"></i>
+          <span>あいことばを いれてね</span>
+        </h2>
+        <button onclick="closeLoadModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold w-8 h-8 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="w-full bg-emerald-50 border-2 border-emerald-300 rounded-2xl py-3 px-2 text-center overflow-hidden">
+        <div id="load-code-display" class="text-2xl sm:text-3xl font-black tracking-[0.2em] text-emerald-900 font-fredoka whitespace-nowrap">＿＿＿＿＿＿＿</div>
+      </div>
+      <div id="load-error-msg" class="text-xs font-bold text-rose-600 h-4 text-center"></div>
+      <div class="grid grid-cols-3 gap-2 w-full">
+        <button onclick="appendLoadDigit('1')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">1</button>
+        <button onclick="appendLoadDigit('2')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">2</button>
+        <button onclick="appendLoadDigit('3')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">3</button>
+        <button onclick="appendLoadDigit('4')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">4</button>
+        <button onclick="appendLoadDigit('5')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">5</button>
+        <button onclick="appendLoadDigit('6')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">6</button>
+        <button onclick="appendLoadDigit('7')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">7</button>
+        <button onclick="appendLoadDigit('8')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">8</button>
+        <button onclick="appendLoadDigit('9')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">9</button>
+        <button onclick="clearLoadCode()" class="bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 rounded-xl py-2.5 text-sm font-black text-rose-600 shadow-sm active:translate-y-0.5">けす</button>
+        <button onclick="appendLoadDigit('0')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-xl py-2.5 text-xl font-black text-gray-900 font-fredoka shadow-sm active:translate-y-0.5">0</button>
+        <button onclick="backspaceLoadCode()" class="bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 rounded-xl py-2.5 text-sm font-black text-amber-700 shadow-sm active:translate-y-0.5"><i class="fa-solid fa-delete-left"></i></button>
+      </div>
+      <button onclick="submitLoadCode()" class="w-full bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-base py-2.5 rounded-2xl shadow-[0_4px_0_#065f46] active:translate-y-1 active:shadow-none transition-all font-fredoka flex items-center justify-center gap-2">
+        <i class="fa-solid fa-play"></i>
+        <span>はじめる！</span>
+      </button>
+    </div>
+  </div>
+
   <!-- JavaScript App Logic -->
-  <script type="module">
-    // 0. セーブ＆ロード処理
+  <script>
+    // 0. 基本データ・定数定義
     const SAVE_DATA_KEY = 'math-hero-app-progress-v1';
 
+    const HEROES_DATA = [
+      { id: 1, name: 'さくらレッド', color: '#ef4444', suit: '#f87171', colorName: 'レッド', poseName: '正義のキック' },
+      { id: 2, name: 'スカイブルー', color: '#0284c7', suit: '#38bdf8', colorName: 'ブルー', poseName: '疾風ブレイク' },
+      { id: 3, name: 'サンシャイン', color: '#eab308', suit: '#fde047', colorName: 'イエロー', poseName: '閃光パンチ' },
+      { id: 4, name: 'グリーンフォレスト', color: '#22c55e', suit: '#4ade80', colorName: 'グリーン', poseName: '自然のバリア' },
+      { id: 5, name: 'パープルナイト', color: '#a855f7', suit: '#c084fc', colorName: 'パープル', poseName: '幻影ステップ' },
+      { id: 6, name: 'オレンジフレア', color: '#f97316', suit: '#fb923c', colorName: 'オレンジ', poseName: '爆炎キャノン' },
+      { id: 7, name: 'ピンクサクラ', color: '#ec4899', suit: '#f472b6', colorName: 'ピンク', poseName: '華麗なる舞' },
+      { id: 8, name: 'シアンウェーブ', color: '#06b6d4', suit: '#22d3ee', colorName: 'シアン', poseName: '氷結スラッシュ' },
+      { id: 9, name: 'ライムスパーク', color: '#84cc16', suit: '#a3e635', colorName: 'ライム', poseName: '電光石火' },
+      { id: 10, name: 'アンバーボルト', color: '#d97706', suit: '#fbbf24', colorName: 'アンバー', poseName: '大地の大地雷' },
+      { id: 11, name: 'ローズウィング', color: '#f43f5e', suit: '#fb7185', colorName: 'ローズ', poseName: '鳳凰の翼' },
+      { id: 12, name: 'インディゴシャドー', color: '#6366f1', suit: '#818cf8', colorName: 'インディゴ', poseName: '影分身の術' },
+      { id: 13, name: 'エメラルドガーディアン', color: '#10b981', stroke: '#34d399', suit: '#34d399', colorName: 'エメラルド', poseName: '絶対防御' },
+      { id: 14, name: 'ルビーブレード', color: '#e11d48', suit: '#fda4af', colorName: 'ルビー', poseName: '一閃斬り' },
+      { id: 15, name: 'サファイアストーム', color: '#2563eb', suit: '#60a5fa', colorName: 'サファイア', poseName: '竜巻ストーム' },
+      { id: 16, name: 'トパーズシールド', color: '#ca8a04', suit: '#facc15', colorName: 'トパーズ', poseName: '金剛壁' },
+      { id: 17, name: 'クリスタルノヴァ', color: '#14b8a6', suit: '#2dd4bf', colorName: 'クリスタル', poseName: '星屑の光' },
+      { id: 18, name: 'マゼンタスター', color: '#d946ef', suit: '#e879f9', colorName: 'マゼンタ', poseName: '流星キック' },
+      { id: 19, name: 'コバルトゼロ', color: '#1d4ed8', suit: '#3b82f6', colorName: 'コバルト', poseName: '絶対零度' },
+      { id: 20, name: 'ゴールドマックス', color: '#ca8a04', suit: '#fef08a', colorName: 'ゴールド', poseName: '究極覚醒' }
+    ];
+
+    const MOTIFS = [
+      { 
+        name: 'ほし', 
+        fn: () => {
+          const keypoints = [];
+          for (let i = 0; i <= 10; i++) {
+            const angle = (i / 10) * Math.PI * 2 - Math.PI / 2;
+            const r = (i % 2 === 0) ? 0.38 : 0.16;
+            keypoints.push({ x: 0.5 + r * Math.cos(angle), y: 0.5 + r * Math.sin(angle) });
+          }
+          return interpolateKeypoints(keypoints);
+        }
+      },
+      { 
+        name: 'ロケット', 
+        fn: () => interpolateKeypoints([
+          {x:0.5, y:0.08}, {x:0.58, y:0.22}, {x:0.58, y:0.62}, {x:0.78, y:0.75}, 
+          {x:0.58, y:0.75}, {x:0.54, y:0.92}, {x:0.5, y:0.82}, {x:0.46, y:0.92}, 
+          {x:0.42, y:0.75}, {x:0.22, y:0.75}, {x:0.42, y:0.62}, {x:0.42, y:0.22}, {x:0.5, y:0.08}
+        ])
+      },
+      { 
+        name: 'ハート', 
+        fn: () => {
+          const pts = [];
+          for (let i = 0; i < 100; i++) {
+            const t = (i / 100) * Math.PI * 2;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            pts.push({ x: 0.5 + x / 38, y: 0.48 + y / 38 });
+          }
+          return pts;
+        }
+      }
+    ];
+
+    function interpolateKeypoints(keypoints, totalPoints = 100) {
+      const points = [];
+      const numSegments = keypoints.length - 1;
+      const ptsPerSegment = totalPoints / numSegments;
+      for (let i = 0; i < numSegments; i++) {
+        const p1 = keypoints[i];
+        const p2 = keypoints[i + 1];
+        const count = Math.round((i + 1) * ptsPerSegment) - Math.round(i * ptsPerSegment);
+        for (let j = 0; j < count; j++) {
+          const t = j / count;
+          points.push({
+            x: p1.x + (p2.x - p1.x) * t,
+            y: p1.y + (p2.y - p1.y) * t
+          });
+        }
+      }
+      while (points.length < totalPoints) {
+        points.push(keypoints[keypoints.length - 1]);
+      }
+      return points.slice(0, totalPoints);
+    }
+
+    // ゲーム変数
+    let unlockedHeroIds = [];
+    let stage = 1;
+    let problemIndex = 0;
+    let currentProblems = [];
+    let totalScore = 0;
+    let nextBonusScoreThreshold = 50;
+    let isHintUsedCurrentProblem = false;
+    let cherryLeftOpen = false;
+    let cherryRightOpen = false;
+    let isLocked = false;
+    let stagePointsGained = 0;
+    let draggedNumber = null;
+    let problemPool = [];
+    let currentMotifIndex = 0;
+    let dotPoints = [];
+    let connectedDotCount = 0;
+
+    // セーブ＆ロード関数
     function saveGameProgress() {
       try {
         const saveData = {
@@ -621,7 +798,7 @@
       }
     }
 
-    // 1. サウンドシステム (Web Audio API)
+    // サウンド再生システム
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
@@ -730,32 +907,6 @@
       }
     }
 
-    // 2. ヒーロー20種データ
-    const HEROES_DATA = [
-      { id: 1, name: 'さくらレッド', color: '#ef4444', suit: '#f87171', colorName: 'レッド', poseName: '正義のキック' },
-      { id: 2, name: 'スカイブルー', color: '#0284c7', suit: '#38bdf8', colorName: 'ブルー', poseName: '疾風ブレイク' },
-      { id: 3, name: 'サンシャイン', color: '#eab308', suit: '#fde047', colorName: 'イエロー', poseName: '閃光パンチ' },
-      { id: 4, name: 'グリーンフォレスト', color: '#22c55e', suit: '#4ade80', colorName: 'グリーン', poseName: '自然のバリア' },
-      { id: 5, name: 'パープルナイト', color: '#a855f7', suit: '#c084fc', colorName: 'パープル', poseName: '幻影ステップ' },
-      { id: 6, name: 'オレンジフレア', color: '#f97316', suit: '#fb923c', colorName: 'オレンジ', poseName: '爆炎キャノン' },
-      { id: 7, name: 'ピンクサクラ', color: '#ec4899', suit: '#f472b6', colorName: 'ピンク', poseName: '華麗なる舞' },
-      { id: 8, name: 'シアンウェーブ', color: '#06b6d4', suit: '#22d3ee', colorName: 'シアン', poseName: '氷結スラッシュ' },
-      { id: 9, name: 'ライムスパーク', color: '#84cc16', suit: '#a3e635', colorName: 'ライム', poseName: '電光石火' },
-      { id: 10, name: 'アンバーボルト', color: '#d97706', suit: '#fbbf24', colorName: 'アンバー', poseName: '大地の大地雷' },
-      { id: 11, name: 'ローズウィング', color: '#f43f5e', suit: '#fb7185', colorName: 'ローズ', poseName: '鳳凰の翼' },
-      { id: 12, name: 'インディゴシャドー', color: '#6366f1', suit: '#818cf8', colorName: 'インディゴ', poseName: '影分身の術' },
-      { id: 13, name: 'エメラルドガーディアン', color: '#10b981', suit: '#34d399', colorName: 'エメラルド', poseName: '絶対防御' },
-      { id: 14, name: 'ルビーブレード', color: '#e11d48', suit: '#fda4af', colorName: 'ルビー', poseName: '一閃斬り' },
-      { id: 15, name: 'サファイアストーム', color: '#2563eb', suit: '#60a5fa', colorName: 'サファイア', poseName: '竜巻ストーム' },
-      { id: 16, name: 'トパーズシールド', color: '#ca8a04', suit: '#facc15', colorName: 'トパーズ', poseName: '金剛壁' },
-      { id: 17, name: 'クリスタルノヴァ', color: '#14b8a6', suit: '#2dd4bf', colorName: 'クリスタル', poseName: '星屑の光' },
-      { id: 18, name: 'マゼンタスター', color: '#d946ef', suit: '#e879f9', colorName: 'マゼンタ', poseName: '流星キック' },
-      { id: 19, name: 'コバルトゼロ', color: '#1d4ed8', suit: '#3b82f6', colorName: 'コバルト', poseName: '絶対零度' },
-      { id: 20, name: 'ゴールドマックス', color: '#ca8a04', suit: '#fef08a', colorName: 'ゴールド', poseName: '究極覚醒' }
-    ];
-
-    let unlockedHeroIds = [];
-
     function createHeroSVG(hero, size = 50) {
       if (!hero) return '';
       const c = hero.color || '#ef4444';
@@ -779,6 +930,68 @@
       `;
     }
 
+    function triggerHeroRunIn() {
+      playSound('hero-appear');
+
+      let newHeroId = unlockedHeroIds.length + 1;
+      if (newHeroId > 20) newHeroId = (unlockedHeroIds.length % 20) + 1;
+      if (!unlockedHeroIds.includes(newHeroId)) {
+        unlockedHeroIds.push(newHeroId);
+      }
+
+      const hero = HEROES_DATA.find(h => h.id === newHeroId) || HEROES_DATA[0];
+
+      const overlay = document.getElementById('hero-run-overlay');
+      overlay.innerHTML = `
+        <div class="flex flex-col items-center animate-hero-run relative bg-white/95 p-5 rounded-3xl border-4 border-rose-400 shadow-2xl">
+          <div class="mb-2 bg-rose-50 text-rose-600 font-black text-xl sm:text-2xl px-5 py-2 rounded-2xl border-2 border-rose-400 shadow-md relative font-fredoka">
+            🎉 あたらしいヒーロー！ ${hero.name}!! 🎉
+          </div>
+          ${createHeroSVG(hero, 110)}
+          <button onclick="dismissHeroOverlayAndFinish()" class="mt-4 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-lg px-6 py-2.5 rounded-2xl shadow-[0_4px_0_#be123c] active:translate-y-1 active:shadow-none transition-all font-fredoka border-2 border-white cursor-pointer">
+            つぎへすすむ <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      `;
+
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      updateHeroDock();
+      saveGameProgress();
+
+      confetti({
+        particleCount: 100,
+        spread: 100,
+        origin: { y: 0.5 }
+      });
+    }
+
+    function finishDotStage() {
+      playSound('tap');
+      document.getElementById('dot-modal').classList.add('opacity-0', 'pointer-events-none');
+
+      if (connectedDotCount >= 100) {
+        connectedDotCount = 0;
+        loadRandomMotif();
+      }
+
+      if (totalScore >= nextBonusScoreThreshold) {
+        nextBonusScoreThreshold += 50;
+        saveGameProgress();
+        startBonusStage();
+      } else {
+        startStage();
+      }
+    }
+
+    function dismissHeroOverlayAndFinish() {
+      playSound('tap');
+      const overlay = document.getElementById('hero-run-overlay');
+      if (overlay) {
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+      }
+      finishDotStage();
+    }
+
     function updateHeroDock() {
       const dock = document.getElementById('hero-dock');
       if (!dock) return;
@@ -789,76 +1002,77 @@
         if (hero) {
           const wrapper = document.createElement('div');
           wrapper.className = "flex-shrink-0 flex flex-col items-center hover:scale-110 transition-transform cursor-pointer";
-          wrapper.innerHTML = createHeroSVG(hero, 46);
+          wrapper.innerHTML = createHeroSVG(hero, 34);
           dock.appendChild(wrapper);
         }
       });
     }
 
-    // 3. 点つなぎ 形状ジェネレーター
-    function interpolateKeypoints(keypoints, totalPoints = 100) {
-      const points = [];
-      const numSegments = keypoints.length - 1;
-      const ptsPerSegment = totalPoints / numSegments;
-
-      for (let i = 0; i < numSegments; i++) {
-        const p1 = keypoints[i];
-        const p2 = keypoints[i + 1];
-        const count = Math.round((i + 1) * ptsPerSegment) - Math.round(i * ptsPerSegment);
-
-        for (let j = 0; j < count; j++) {
-          const t = j / count;
-          points.push({
-            x: p1.x + (p2.x - p1.x) * t,
-            y: p1.y + (p2.y - p1.y) * t
-          });
-        }
+    function openZukanModal() {
+      playSound('tap');
+      renderZukanGrid();
+      const modal = document.getElementById('zukan-modal');
+      if (modal) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
       }
-      while (points.length < totalPoints) {
-        points.push(keypoints[keypoints.length - 1]);
-      }
-      return points.slice(0, totalPoints);
     }
 
-    const MOTIFS = [
-      { 
-        name: 'ロケット', 
-        fn: () => interpolateKeypoints([
-          {x:0.5, y:0.08}, {x:0.58, y:0.22}, {x:0.58, y:0.62}, {x:0.78, y:0.75}, 
-          {x:0.58, y:0.75}, {x:0.54, y:0.92}, {x:0.5, y:0.82}, {x:0.46, y:0.92}, 
-          {x:0.42, y:0.75}, {x:0.22, y:0.75}, {x:0.42, y:0.62}, {x:0.42, y:0.22}, {x:0.5, y:0.08}
-        ])
-      },
-      { 
-        name: 'ハート', 
-        fn: () => {
-          const pts = [];
-          for (let i = 0; i < 100; i++) {
-            const t = (i / 100) * Math.PI * 2;
-            const x = 16 * Math.pow(Math.sin(t), 3);
-            const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
-            pts.push({ x: 0.5 + x / 38, y: 0.48 + y / 38 });
-          }
-          return pts;
-        }
-      },
-      { 
-        name: 'ほし', 
-        fn: () => {
-          const keypoints = [];
-          for (let i = 0; i <= 10; i++) {
-            const angle = (i / 10) * Math.PI * 2 - Math.PI / 2;
-            const r = (i % 2 === 0) ? 0.38 : 0.16;
-            keypoints.push({ x: 0.5 + r * Math.cos(angle), y: 0.5 + r * Math.sin(angle) });
-          }
-          return interpolateKeypoints(keypoints);
-        }
+    function closeZukanModal() {
+      playSound('tap');
+      const modal = document.getElementById('zukan-modal');
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
       }
-    ];
+    }
 
-    let currentMotifIndex = 0;
-    let dotPoints = [];
-    let connectedDotCount = 0;
+    function renderZukanGrid() {
+      const grid = document.getElementById('zukan-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const countElem = document.getElementById('zukan-count');
+      if (countElem) countElem.innerText = unlockedHeroIds.length;
+
+      HEROES_DATA.forEach(hero => {
+        const isUnlocked = unlockedHeroIds.includes(hero.id);
+        const card = document.createElement('div');
+        
+        card.className = `relative flex flex-col items-center justify-between p-1 rounded-xl border transition-all h-full overflow-hidden ${
+          isUnlocked 
+            ? 'bg-gradient-to-b from-white to-pink-50 border-pink-300 shadow-sm' 
+            : 'bg-gray-100 border-gray-300 opacity-60'
+        }`;
+
+        card.innerHTML = `
+          <div class="absolute top-0.5 left-0.5 bg-gray-800 text-white font-extrabold text-[9px] sm:text-[10px] px-1.5 py-0.2 rounded-full z-10 shadow">
+            ${hero.colorName}
+          </div>
+          ${isUnlocked ? '<div class="absolute top-0.5 right-0.5 bg-amber-400 text-amber-950 font-black text-[8px] sm:text-[9px] px-1 py-0.2 rounded-full z-10 shadow">ゲット!</div>' : ''}
+          <div class="flex-1 my-0.5 flex items-center justify-center">
+            ${isUnlocked ? createHeroSVG(hero, 34) : '<div class="w-8 h-10 bg-gray-200 rounded flex items-center justify-center text-gray-400 text-sm font-bold"><i class="fa-solid fa-question"></i></div>'}
+          </div>
+          <div class="text-center w-full leading-tight">
+            <div class="text-[9px] sm:text-[11px] font-black ${isUnlocked ? 'text-gray-800' : 'text-gray-400'} font-fredoka truncate">
+              ${isUnlocked ? hero.name : '？？？？？'}
+            </div>
+            <div class="text-[8px] sm:text-[9px] font-bold ${isUnlocked ? 'text-pink-600' : 'text-gray-400'} truncate">
+              ${hero.poseName}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startGameFromTitle() {
+      playSound('tap');
+      const titleScreen = document.getElementById('title-screen');
+      if (titleScreen) {
+        titleScreen.classList.add('transition-opacity', 'duration-500', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          titleScreen.style.display = 'none';
+        }, 500);
+      }
+    }
 
     function loadRandomMotif() {
       const randomIndex = Math.floor(Math.random() * MOTIFS.length);
@@ -867,21 +1081,6 @@
       if (elem) elem.innerText = MOTIFS[currentMotifIndex].name;
       dotPoints = MOTIFS[currentMotifIndex].fn();
     }
-
-    // 4. ゲーム状態＆制御
-    let stage = 1;
-    let problemIndex = 0;
-    let currentProblems = [];
-    let totalScore = 0;
-    let nextBonusScoreThreshold = 50;
-    let isHintUsedCurrentProblem = false;
-    let cherryLeftOpen = false;
-    let cherryRightOpen = false;
-    let isLocked = false;
-    let stagePointsGained = 0;
-    let draggedNumber = null;
-
-    let problemPool = [];
 
     function initProblemPool() {
       const pool = [];
@@ -911,40 +1110,6 @@
       return probs;
     }
 
-    function initApp() {
-      const hasSavedProgress = loadGameProgress();
-      if (!hasSavedProgress || !dotPoints.length) {
-        loadRandomMotif();
-      } else {
-        const elem = document.getElementById('motif-name');
-        if (elem) elem.innerText = MOTIFS[currentMotifIndex].name;
-      }
-      renderNumberCards();
-
-      if (hasSavedProgress && currentProblems.length === 3) {
-        if (problemIndex >= 3) {
-          stage++;
-          updateHeaderUI();
-          openDotModal(stagePointsGained);
-        } else {
-          renderProblem();
-        }
-      } else {
-        startStage();
-      }
-    }
-
-    function startGameFromTitle() {
-      playSound('tap');
-      const titleScreen = document.getElementById('title-screen');
-      if (titleScreen) {
-        titleScreen.classList.add('transition-opacity', 'duration-500', 'opacity-0', 'pointer-events-none');
-        setTimeout(() => {
-          titleScreen.style.display = 'none';
-        }, 500);
-      }
-    }
-
     function startStage() {
       currentProblems = generateProblems();
       problemIndex = 0;
@@ -961,6 +1126,7 @@
       cherryRightOpen = false;
 
       const p = currentProblems[problemIndex];
+      if (!p) return;
       document.getElementById('num1').innerText = p.num1;
       document.getElementById('num2').innerText = p.num2;
       document.getElementById('answer-text').innerText = '?';
@@ -989,24 +1155,28 @@
 
       for (let i = 1; i <= 3; i++) {
         const star = document.getElementById(`star-${i}`);
-        if (i <= problemIndex) {
-          star.className = "fa-solid fa-star text-amber-400 text-base sm:text-xl transition-all scale-110";
-        } else {
-          star.className = "fa-solid fa-star text-pink-200 text-base sm:text-xl transition-all";
+        if (star) {
+          if (i <= problemIndex) {
+            star.className = "fa-solid fa-star text-amber-400 text-base sm:text-xl transition-all scale-110";
+          } else {
+            star.className = "fa-solid fa-star text-pink-200 text-base sm:text-xl transition-all";
+          }
         }
       }
 
       const progressToBonus = (totalScore % 50);
       const pct = (progressToBonus / 50) * 100;
-      document.getElementById('bonus-bar').style.width = `${pct}%`;
+      const bonusBar = document.getElementById('bonus-bar');
+      if (bonusBar) bonusBar.style.width = `${pct}%`;
     }
 
     function renderNumberCards() {
       const grid = document.getElementById('cards-grid');
+      if (!grid) return;
       grid.innerHTML = '';
       for (let i = 0; i <= 19; i++) {
         const btn = document.createElement('div');
-        btn.className = "num-card-square flex items-center justify-center cursor-grab active:cursor-grabbing font-black text-gray-800 text-lg sm:text-2xl font-fredoka";
+        btn.className = "num-card-square flex items-center justify-center cursor-grab active:cursor-grabbing font-black text-gray-900 text-lg sm:text-2xl font-fredoka";
         btn.innerText = i;
         btn.setAttribute('draggable', 'true');
 
@@ -1020,7 +1190,6 @@
       }
     }
 
-    // 5. ドラッグ＆スワイプ制御
     function handleDragStart(e, num) {
       draggedNumber = num;
       e.dataTransfer.setData('text/plain', num.toString());
@@ -1196,456 +1365,328 @@
 
         const ansText = document.getElementById('answer-text');
         ansText.innerText = num;
-        ansText.className = "text-rose-600 font-black text-3xl sm:text-5xl z-10 font-fredoka";
+        ansText.className = "text-red-600 font-black text-3xl sm:text-5xl z-10 font-fredoka";
 
         const pts = isHintUsedCurrentProblem ? 2 : 4;
         totalScore += pts;
         stagePointsGained += pts;
+        updateHeaderUI();
 
-        document.getElementById('pts-gained-popup').innerText = `+${pts} pt !`;
-        document.getElementById('hanamaru-overlay').classList.remove('opacity-0');
+        const popup = document.getElementById('pts-gained-popup');
+        if (popup) popup.innerText = `+${pts} pt !`;
+        const hanamaru = document.getElementById('hanamaru-overlay');
+        if (hanamaru) hanamaru.classList.remove('opacity-0');
+
+        const msgText = document.getElementById('msg-text');
+        if (msgText) msgText.innerText = 'せいかい！ すごいね！';
 
         confetti({
-          particleCount: 40,
-          spread: 60,
+          particleCount: 50,
+          spread: 70,
           origin: { y: 0.6 }
         });
 
-        problemIndex++;
-        updateHeaderUI();
         saveGameProgress();
 
         setTimeout(() => {
+          problemIndex++;
           if (problemIndex >= 3) {
             stage++;
-            openDotModal(stagePointsGained);
+            openDotModal();
           } else {
+            playSound('new-problem');
             renderProblem();
+            saveGameProgress();
           }
         }, 1200);
-
       } else {
         playSound('wrong');
         const slot = document.getElementById('answer-slot');
-        slot.classList.add('animate-shake');
-        setTimeout(() => slot.classList.remove('animate-shake'), 400);
+        if (slot) {
+          slot.classList.add('animate-shake');
+          setTimeout(() => slot.classList.remove('animate-shake'), 400);
+        }
+        const msgText = document.getElementById('msg-text');
+        if (msgText) msgText.innerText = 'おしい！ もういちど かんがえてみてね。';
       }
     }
 
-    // 6. 点つなぎモーダル制御
-    function openDotModal(ptsToAdd) {
+    function openDotModal() {
       const modal = document.getElementById('dot-modal');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
+      if (modal) modal.classList.remove('opacity-0', 'pointer-events-none');
 
-      document.getElementById('close-dot-btn').disabled = true;
-      document.getElementById('hero-run-overlay').classList.add('opacity-0');
+      const closeBtn = document.getElementById('close-dot-btn');
+      if (closeBtn) closeBtn.disabled = true;
 
-      const startCount = connectedDotCount;
-      const animDotTarget = Math.min(100, connectedDotCount + ptsToAdd);
-
-      let current = startCount;
-      const interval = setInterval(() => {
-        if (current < animDotTarget) {
-          current++;
-          connectedDotCount = current;
-          document.getElementById('connected-count').innerText = connectedDotCount;
-          playSound('dot');
-          drawDots();
-        } else {
-          clearInterval(interval);
-          if (connectedDotCount >= 100) {
-            triggerHeroRunIn();
-          } else {
-            document.getElementById('close-dot-btn').disabled = false;
-          }
-        }
-      }, 90);
-    }
-
-    function drawDots() {
-      const canvas = document.getElementById('dot-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      if (connectedDotCount > 1) {
-        ctx.beginPath();
-        ctx.strokeStyle = '#f43f5e';
-        ctx.lineWidth = 4;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        for (let i = 0; i < connectedDotCount; i++) {
-          const pt = dotPoints[i];
-          const x = pt.x * canvas.width;
-          const y = pt.y * canvas.height;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-
-      for (let i = 0; i < 100; i++) {
-        const pt = dotPoints[i];
-        const x = pt.x * canvas.width;
-        const y = pt.y * canvas.height;
-
-        ctx.beginPath();
-        if (i < connectedDotCount) {
-          ctx.fillStyle = '#f43f5e';
-          ctx.arc(x, y, 6, 0, Math.PI * 2);
-        } else {
-          ctx.fillStyle = '#fbcfe8';
-          ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-        }
-        ctx.fill();
-      }
-    }
-
-    function triggerHeroRunIn() {
-      playSound('hero-appear');
-
-      let newHeroId = unlockedHeroIds.length + 1;
-      if (newHeroId > 20) newHeroId = ((unlockedHeroIds.length) % 20) + 1;
-      if (!unlockedHeroIds.includes(newHeroId)) {
-        unlockedHeroIds.push(newHeroId);
-      }
-
-      const hero = HEROES_DATA.find(h => h.id === newHeroId) || HEROES_DATA[0];
-
-      const overlay = document.getElementById('hero-run-overlay');
-      overlay.innerHTML = `
-        <div class="flex flex-col items-center animate-pop-in relative bg-white/95 border-4 border-rose-400 p-5 rounded-3xl shadow-2xl max-w-sm text-center">
-          <div class="text-xl sm:text-2xl font-black text-rose-600 font-fredoka mb-1 animate-bounce">
-            🎉 あたらしいヒーローゲット！ 🎉
-          </div>
-          <div class="my-2 transform scale-110">
-            ${createHeroSVG(hero, 90)}
-          </div>
-          <div class="text-lg sm:text-xl font-black text-amber-600 font-fredoka mb-4">
-            ${hero.name}
-          </div>
-          <button onclick="dismissHeroOverlayAndFinish()" class="bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-500 hover:to-rose-600 text-white font-black text-base sm:text-xl px-8 py-2.5 rounded-2xl shadow-[0_4px_0_#be123c] active:translate-y-1 active:shadow-none transition-all font-fredoka border-2 border-white">
-            つぎへすすむ <i class="fa-solid fa-arrow-right ml-1"></i>
-          </button>
-        </div>
-      `;
-
-      overlay.classList.remove('opacity-0', 'pointer-events-none');
-      overlay.classList.add('pointer-events-auto');
-      updateHeroDock();
-      saveGameProgress();
-
-      confetti({
-        particleCount: 100,
-        spread: 100,
-        origin: { y: 0.5 }
-      });
-    }
-
-    function dismissHeroOverlayAndFinish() {
-      playSound('tap');
-      const overlay = document.getElementById('hero-run-overlay');
-      overlay.classList.add('opacity-0', 'pointer-events-none');
-      overlay.classList.remove('pointer-events-auto');
-      finishDotStage();
-    }
-
-    function finishDotStage() {
-      playSound('tap');
-      document.getElementById('dot-modal').classList.add('opacity-0', 'pointer-events-none');
-
-      if (connectedDotCount >= 100) {
-        connectedDotCount = 0;
+      if (!dotPoints || dotPoints.length === 0) {
         loadRandomMotif();
       }
 
-      if (totalScore >= nextBonusScoreThreshold) {
-        nextBonusScoreThreshold += 50;
-        saveGameProgress();
-        startBonusStage();
-      } else {
-        startStage();
-      }
-    }
+      const targetCount = Math.min(100, connectedDotCount + stagePointsGained);
+      const canvas = document.getElementById('dot-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
 
-    // 7. ボーナスステージ
-    let isBonusModeA = false;
-    let bonusTimeLeft = 60;
-    let bonusTimerId = null;
-    let bonusClearedCount = 0;
-    let bonusTargetSum = 11;
-    let remainingPairsA = [];
-    let bonusSelectedNum1 = null;
-    let bonusTargetSumB = 12;
-    let remainingPairsB = [];
-    let currentLeftNumB = null;
-    let bonusTargetPool = [10,11,12,13,14,15,16,17,18];
+      function drawDots(count) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    function getNextBonusTarget() {
-      if (bonusTargetPool.length === 0) {
-        bonusTargetPool = [10,11,12,13,14,15,16,17,18];
+        // 背景の薄い点
+        for (let i = 0; i < dotPoints.length; i++) {
+          const x = dotPoints[i].x * canvas.width;
+          const y = dotPoints[i].y * canvas.height;
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#fbcfe8';
+          ctx.fill();
+        }
+
+        // つないだ線
+        if (count > 0) {
+          ctx.beginPath();
+          for (let i = 0; i < count; i++) {
+            const x = dotPoints[i].x * canvas.width;
+            const y = dotPoints[i].y * canvas.height;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 4;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // つないだ1つ1つの点
+          for (let i = 0; i < count; i++) {
+            const x = dotPoints[i].x * canvas.width;
+            const y = dotPoints[i].y * canvas.height;
+            ctx.beginPath();
+            ctx.arc(x, y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#f43f5e';
+            ctx.fill();
+          }
+        }
       }
-      const idx = Math.floor(Math.random() * bonusTargetPool.length);
-      return bonusTargetPool.splice(idx, 1)[0];
+
+      const countEl = document.getElementById('connected-count');
+      function animateStep() {
+        if (connectedDotCount < targetCount) {
+          connectedDotCount++;
+          drawDots(connectedDotCount);
+          if (countEl) countEl.innerText = connectedDotCount;
+          playSound('dot');
+          setTimeout(animateStep, 80);
+        } else {
+          drawDots(connectedDotCount);
+          if (countEl) countEl.innerText = connectedDotCount;
+          saveGameProgress();
+          if (connectedDotCount >= 100) {
+            triggerHeroRunIn();
+          } else {
+            if (closeBtn) closeBtn.disabled = false;
+          }
+        }
+      }
+
+      drawDots(connectedDotCount);
+      if (countEl) countEl.innerText = connectedDotCount;
+      setTimeout(animateStep, 300);
     }
 
     function startBonusStage() {
-      bonusTimeLeft = 60;
-      bonusClearedCount = 0;
-      document.getElementById('bonus-score').innerText = bonusClearedCount;
-      document.getElementById('bonus-timer').innerText = bonusTimeLeft;
+      startStage();
+    }
 
-      const modal = document.getElementById('bonus-modal');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-
-      const areaA = document.getElementById('bonus-area-a');
-      const areaB = document.getElementById('bonus-area-b');
-
-      if (isBonusModeA) {
-        areaA.classList.remove('hidden');
-        areaB.classList.add('hidden');
-        initBonusCardsA();
-        nextBonusProblemA();
+    function initApp() {
+      renderNumberCards();
+      const loaded = loadGameProgress();
+      if (!dotPoints || dotPoints.length === 0) {
+        loadRandomMotif();
+      }
+      if (loaded && Array.isArray(currentProblems) && currentProblems.length === 3) {
+        if (problemIndex >= 3) problemIndex = 0;
+        renderProblem();
       } else {
-        areaA.classList.add('hidden');
-        areaB.classList.remove('hidden');
-        initBonusCardsB();
-        nextBonusProblemB();
-      }
-
-      isBonusModeA = !isBonusModeA;
-
-      bonusTimerId = setInterval(() => {
-        bonusTimeLeft--;
-        document.getElementById('bonus-timer').innerText = bonusTimeLeft;
-        if (bonusTimeLeft <= 0) {
-          endBonusStage();
-        }
-      }, 1000);
-    }
-
-    function initBonusCardsA() {
-      const grid = document.getElementById('bonus-cards-grid');
-      grid.innerHTML = '';
-      for (let i = 1; i <= 9; i++) {
-        const btn = document.createElement('button');
-        btn.className = "bg-white border-2 border-pink-300 hover:border-pink-500 rounded-xl py-3 font-black text-xl text-gray-800 shadow active:translate-y-0.5 font-fredoka";
-        btn.innerText = i;
-        btn.onclick = () => handleBonusCardTapA(i);
-        grid.appendChild(btn);
-      }
-    }
-
-    function nextBonusProblemA() {
-      bonusTargetSum = getNextBonusTarget();
-      playSound('new-problem');
-
-      remainingPairsA = [];
-      for (let a = 1; a <= 9; a++) {
-        const b = bonusTargetSum - a;
-        if (b >= 1 && b <= 9) {
-          remainingPairsA.push({ a, b });
-        }
-      }
-
-      document.getElementById('bonus-target').innerText = bonusTargetSum;
-      document.getElementById('bonus-pairs-left').innerText = remainingPairsA.length;
-      document.getElementById('bonus-cleared-list').innerHTML = '';
-      resetSlotsA();
-    }
-
-    function resetSlotsA() {
-      bonusSelectedNum1 = null;
-      document.getElementById('bonus-slot-1').innerText = '?';
-      document.getElementById('bonus-slot-2').innerText = '?';
-    }
-
-    function handleBonusCardTapA(num) {
-      playSound('tap');
-      if (bonusSelectedNum1 === null) {
-        bonusSelectedNum1 = num;
-        document.getElementById('bonus-slot-1').innerText = num;
-      } else {
-        const num2 = num;
-        document.getElementById('bonus-slot-2').innerText = num2;
-
-        const idx = remainingPairsA.findIndex(p => p.a === bonusSelectedNum1 && p.b === num2);
-        if (idx !== -1) {
-          playSound('correct');
-          remainingPairsA.splice(idx, 1);
-          bonusClearedCount++;
-          document.getElementById('bonus-score').innerText = bonusClearedCount;
-          document.getElementById('bonus-pairs-left').innerText = remainingPairsA.length;
-
-          const list = document.getElementById('bonus-cleared-list');
-          const div = document.createElement('div');
-          div.className = "bg-white border border-pink-300 rounded-lg py-0.5 text-pink-600 animate-pop-in";
-          div.innerText = `${bonusSelectedNum1} + ${num2}`;
-          list.appendChild(div);
-          list.scrollTop = list.scrollHeight;
-
-          if (remainingPairsA.length === 0) {
-            setTimeout(nextBonusProblemA, 400);
-          } else {
-            setTimeout(resetSlotsA, 250);
-          }
-        } else {
-          playSound('wrong');
-          setTimeout(resetSlotsA, 350);
-        }
-      }
-    }
-
-    function initBonusCardsB() {
-      const grid = document.getElementById('bonus-b-cards-grid');
-      grid.innerHTML = '';
-      for (let i = 1; i <= 9; i++) {
-        const btn = document.createElement('button');
-        btn.className = "bg-white border-2 border-pink-300 hover:border-pink-500 rounded-xl py-3 font-black text-xl text-gray-800 shadow active:translate-y-0.5 font-fredoka";
-        btn.innerText = i;
-        btn.onclick = () => handleBonusCardTapB(i);
-        grid.appendChild(btn);
-      }
-    }
-
-    function nextBonusProblemB() {
-      bonusTargetSumB = getNextBonusTarget();
-      playSound('new-problem');
-
-      remainingPairsB = [];
-      for (let a = 1; a <= 9; a++) {
-        const b = bonusTargetSumB - a;
-        if (b >= 1 && b <= 9) {
-          remainingPairsB.push({ a, b });
-        }
-      }
-
-      document.getElementById('bonus-b-target').innerText = bonusTargetSumB;
-      document.getElementById('bonus-b-pairs-left').innerText = remainingPairsB.length;
-      document.getElementById('bonus-b-cleared-list').innerHTML = '';
-
-      pickNextLeftNumB();
-    }
-
-    function pickNextLeftNumB() {
-      if (remainingPairsB.length === 0) {
-        nextBonusProblemB();
-        return;
-      }
-      const randIdx = Math.floor(Math.random() * remainingPairsB.length);
-      currentLeftNumB = remainingPairsB[randIdx].a;
-
-      document.getElementById('bonus-b-slot-1').innerText = currentLeftNumB;
-      document.getElementById('bonus-b-slot-2').innerText = '?';
-    }
-
-    function handleBonusCardTapB(rightNum) {
-      playSound('tap');
-      document.getElementById('bonus-b-slot-2').innerText = rightNum;
-
-      const expectedRight = bonusTargetSumB - currentLeftNumB;
-
-      if (rightNum === expectedRight) {
-        playSound('correct');
-        const idx = remainingPairsB.findIndex(p => p.a === currentLeftNumB);
-        if (idx !== -1) remainingPairsB.splice(idx, 1);
-
-        bonusClearedCount++;
-        document.getElementById('bonus-score').innerText = bonusClearedCount;
-        document.getElementById('bonus-b-pairs-left').innerText = remainingPairsB.length;
-
-        const list = document.getElementById('bonus-b-cleared-list');
-        const div = document.createElement('div');
-        div.className = "bg-white border border-pink-300 rounded-lg py-0.5 text-pink-600 animate-pop-in";
-        div.innerText = `${currentLeftNumB} + ${rightNum}`;
-        list.appendChild(div);
-        list.scrollTop = list.scrollHeight;
-
-        setTimeout(pickNextLeftNumB, 250);
-      } else {
-        playSound('wrong');
-        setTimeout(() => {
-          document.getElementById('bonus-b-slot-2').innerText = '?';
-        }, 350);
-      }
-    }
-
-    function endBonusStage() {
-      clearInterval(bonusTimerId);
-      document.getElementById('bonus-modal').classList.add('opacity-0', 'pointer-events-none');
-
-      if (bonusClearedCount > 0) {
-        openDotModal(bonusClearedCount);
-      } else {
+        problemPool = initProblemPool();
         startStage();
       }
     }
 
-    // 8. ヒーローずかん モーダル制御 (5x4)
-    function renderZukanGrid() {
-      const grid = document.getElementById('zukan-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      const countElem = document.getElementById('zukan-count');
-      if (countElem) countElem.innerText = unlockedHeroIds.length;
+    // ==========================================
+    // 7桁の「あいことば（暗号化セーブ／ロード）」
+    // ==========================================
+    let loadInputBuffer = '';
 
-      HEROES_DATA.forEach(hero => {
-        const isUnlocked = unlockedHeroIds.includes(hero.id);
-        const card = document.createElement('div');
-        
-        card.className = `relative flex flex-col items-center justify-between p-1 rounded-xl border transition-all h-full overflow-hidden ${
-          isUnlocked 
-            ? 'bg-gradient-to-b from-white to-pink-50 border-pink-300 shadow-sm' 
-            : 'bg-gray-100 border-gray-300 opacity-60'
-        }`;
-
-        card.innerHTML = `
-          <div class="absolute top-0.5 left-0.5 bg-gray-800 text-white font-extrabold text-[9px] sm:text-[10px] px-1.5 py-0.2 rounded-full z-10 shadow">
-            ${hero.colorName}
-          </div>
-          ${isUnlocked ? '<div class="absolute top-0.5 right-0.5 bg-amber-400 text-amber-950 font-black text-[8px] sm:text-[9px] px-1 py-0.2 rounded-full z-10 shadow">ゲット!</div>' : ''}
-          <div class="flex-1 my-0.5 flex items-center justify-center">
-            ${isUnlocked ? createHeroSVG(hero, 34) : '<div class="w-8 h-10 bg-gray-200 rounded flex items-center justify-center text-gray-400 text-sm font-bold"><i class="fa-solid fa-question"></i></div>'}
-          </div>
-          <div class="text-center w-full leading-tight">
-            <div class="text-[9px] sm:text-[11px] font-black ${isUnlocked ? 'text-gray-800' : 'text-gray-400'} font-fredoka truncate">
-              ${isUnlocked ? hero.name : '？？？？？'}
-            </div>
-            <div class="text-[8px] sm:text-[9px] font-bold ${isUnlocked ? 'text-pink-600' : 'text-gray-400'} truncate">
-              ${hero.poseName}
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+    function modInverse(a, m) {
+      let m0 = m, t, q;
+      let x0 = 0n, x1 = 1n;
+      if (m === 1n) return 0n;
+      a = ((a % m) + m) % m;
+      while (a > 1n) {
+        q = a / m;
+        t = m;
+        m = a % m;
+        a = t;
+        t = x0;
+        x0 = x1 - q * x0;
+        x1 = t;
+      }
+      if (x1 < 0n) x1 += m0;
+      return x1;
     }
 
-    function openZukanModal() {
-      playSound('tap');
-      renderZukanGrid();
-      const modal = document.getElementById('zukan-modal');
-      if (modal) {
-        modal.classList.remove('opacity-0', 'pointer-events-none');
-      }
+    function generateSaveCode() {
+      const h = Math.max(0, Math.min(20, unlockedHeroIds.length));
+      const d = Math.max(0, Math.min(99, connectedDotCount));
+      const s = Math.max(0, Math.min(999, totalScore));
+      const raw = h * 100000 + d * 1000 + s;
+      const encoded = ((raw * 3719) + 1842731) % 10000000;
+      return String(encoded).padStart(7, '0');
     }
 
-    function closeZukanModal() {
-      playSound('tap');
-      const modal = document.getElementById('zukan-modal');
-      if (modal) {
-        modal.classList.add('opacity-0', 'pointer-events-none');
+    function decodeSaveCode(codeStr) {
+      if (!/^\d{7}$/.test(codeStr)) return null;
+      const encoded = BigInt(codeStr);
+      const offset = 1842731n;
+      const mod = 10000000n;
+      const inv = modInverse(3719n, mod);
+      const rawBig = (((encoded - offset) % mod) + mod) % mod * inv % mod;
+      const raw = Number(rawBig);
+
+      const h = Math.floor(raw / 100000);
+      const d = Math.floor((raw % 100000) / 1000);
+      const s = raw % 1000;
+
+      if (h < 0 || h > 20 || d < 0 || d > 99 || s < 0 || s > 999) {
+        return null;
       }
+      return { h, d, s };
+    }
+
+    function openSaveModal() {
+      playSound('tap');
+      const code = generateSaveCode();
+      const disp = document.getElementById('save-code-display');
+      if (disp) disp.innerText = code;
+      const msg = document.getElementById('save-copy-msg');
+      if (msg) msg.innerText = '';
+      const modal = document.getElementById('save-modal');
+      if (modal) modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeSaveModal() {
+      playSound('tap');
+      const modal = document.getElementById('save-modal');
+      if (modal) modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function copySaveCode() {
+      playSound('tap');
+      const code = document.getElementById('save-code-display')?.innerText || '';
+      const textarea = document.createElement('textarea');
+      textarea.value = code;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const msg = document.getElementById('save-copy-msg');
+        if (msg) msg.innerText = 'コピーしたよ！';
+      } catch (err) {
+        const msg = document.getElementById('save-copy-msg');
+        if (msg) msg.innerText = 'コピーできなかったよ';
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function updateLoadDisplay() {
+      const disp = document.getElementById('load-code-display');
+      if (!disp) return;
+      disp.innerText = loadInputBuffer.padEnd(7, '＿');
+    }
+
+    function openLoadModal() {
+      playSound('tap');
+      loadInputBuffer = '';
+      updateLoadDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+      const modal = document.getElementById('load-modal');
+      if (modal) modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeLoadModal() {
+      playSound('tap');
+      const modal = document.getElementById('load-modal');
+      if (modal) modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function appendLoadDigit(digit) {
+      if (loadInputBuffer.length >= 7) return;
+      playSound('tap');
+      loadInputBuffer += digit;
+      updateLoadDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+    }
+
+    function backspaceLoadCode() {
+      playSound('tap');
+      loadInputBuffer = loadInputBuffer.slice(0, -1);
+      updateLoadDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+    }
+
+    function clearLoadCode() {
+      playSound('tap');
+      loadInputBuffer = '';
+      updateLoadDisplay();
+      const err = document.getElementById('load-error-msg');
+      if (err) err.innerText = '';
+    }
+
+    function submitLoadCode() {
+      const err = document.getElementById('load-error-msg');
+      if (loadInputBuffer.length !== 7) {
+        playSound('wrong');
+        if (err) err.innerText = '7けたの すうじを いれてね！';
+        return;
+      }
+      const decoded = decodeSaveCode(loadInputBuffer);
+      if (!decoded) {
+        playSound('wrong');
+        if (err) err.innerText = 'あいことばが ちがうよ！もういちど かくにんしてね。';
+        return;
+      }
+
+      playSound('correct');
+      unlockedHeroIds = HEROES_DATA.slice(0, decoded.h).map(hero => hero.id);
+      connectedDotCount = decoded.d;
+      totalScore = decoded.s;
+      nextBonusScoreThreshold = Math.floor(totalScore / 50) * 50 + 50;
+
+      updateHeroDock();
+      updateHeaderUI();
+      saveGameProgress();
+      closeLoadModal();
+      startGameFromTitle();
+      startStage();
     }
 
     // グローバルスコープ登録
     window.startGameFromTitle = startGameFromTitle;
     window.openZukanModal = openZukanModal;
     window.closeZukanModal = closeZukanModal;
+    window.openSaveModal = openSaveModal;
+    window.closeSaveModal = closeSaveModal;
+    window.copySaveCode = copySaveCode;
+    window.openLoadModal = openLoadModal;
+    window.closeLoadModal = closeLoadModal;
+    window.appendLoadDigit = appendLoadDigit;
+    window.backspaceLoadCode = backspaceLoadCode;
+    window.clearLoadCode = clearLoadCode;
+    window.submitLoadCode = submitLoadCode;
     window.finishDotStage = finishDotStage;
     window.dismissHeroOverlayAndFinish = dismissHeroOverlayAndFinish;
     window.toggleHint = toggleHint;
